@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Email Writer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <h1>AI Email Writer</h1>
+      <div class="api-status" id="api-status">
+        <span class="dot" id="status-dot"></span>
+        <span id="status-text">Checking API...</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="error-banner" class="error-banner hidden" role="alert"></div>
+
+    <div class="grid">
+      <!-- Input Panel -->
+      <section class="card">
+        <h2>1. Email Input</h2>
+        <form id="generate-form" class="stack">
+          <label class="field">
+            <span>Context / Topic <span class="required">*</span></span>
+            <textarea
+              id="context"
+              rows="4"
+              placeholder="e.g., Requesting 2 days of sick leave starting tomorrow"
+              required
+            ></textarea>
+          </label>
+
+          <label class="field">
+            <span>Tone</span>
+            <select id="tone">
+              <option value="Formal">Formal</option>
+              <option value="Neutral" selected>Neutral</option>
+              <option value="Informal">Informal</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Additional Details (optional)</span>
+            <textarea
+              id="details"
+              rows="3"
+              placeholder="e.g., Mention that urgent tasks are handed over to Priya"
+            ></textarea>
+          </label>
+
+          <div class="actions">
+            <button type="submit" id="generate-btn" class="btn btn-primary">
+              Generate Email
+            </button>
+            <button type="button" id="reset-btn" class="btn btn-ghost">
+              Clear
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Output & Tweaking Panel -->
+      <section class="card">
+        <div class="output-header">
+          <h2>2. Generated Email</h2>
+          <div class="history-controls">
+            <button type="button" id="prev-btn" class="btn btn-small" disabled>
+              &larr; Prev
+            </button>
+            <span id="version-label" class="version-label">No drafts yet</span>
+            <button type="button" id="next-btn" class="btn btn-small" disabled>
+              Next &rarr;
+            </button>
+            <button type="button" id="copy-btn" class="btn btn-small" disabled>
+              Copy
+            </button>
+          </div>
+        </div>
+
+        <div class="stack">
+          <label class="field">
+            <span>Subject</span>
+            <input
+              type="text"
+              id="out-subject"
+              placeholder="Generated subject will appear here..."
+              disabled
+            />
+          </label>
+
+          <label class="field">
+            <span>Body</span>
+            <textarea
+              id="out-body"
+              rows="9"
+              placeholder="Generated email body will appear here. You can edit it directly."
+              disabled
+            ></textarea>
+          </label>
+
+          <label class="field">
+            <span>Closure</span>
+            <textarea
+              id="out-closure"
+              rows="2"
+              placeholder="Sign-off will appear here..."
+              disabled
+            ></textarea>
+          </label>
+        </div>
+
+        <hr class="divider" />
+
+        <form id="regenerate-form" class="regen-row">
+          <input
+            type="text"
+            id="addons"
+            placeholder="What should change? e.g., Make it shorter and warmer"
+            disabled
+          />
+          <button type="submit" id="regen-btn" class="btn btn-secondary" disabled>
+            Regenerate
+          </button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,10 +1,19 @@
 from fastapi import FastAPI, HTTPException, status
+from fastapi.middleware.cors import CORSMiddleware
 from groq import APIError, RateLimitError
 
 from routes.email import router as mail_router
 from services.email import check_llm_connection
 
 app = FastAPI(title="AI-Email-Writer")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 app.include_router(mail_router)
 
