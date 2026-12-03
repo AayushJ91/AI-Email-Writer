@@ -9,7 +9,7 @@ app = FastAPI(title="AI-Email-Writer")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=["https://ai-email-writer-frontend.vercel.app"],
     allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
