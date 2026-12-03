@@ -1,4 +1,4 @@
-const API_BASE = "http://127.0.0.1:8000";
+const API_BASE = "https://ai-email-writer-9qlf.onrender.com";
 const STORAGE_KEY = "ai_email_writer_state_v1";
 
 const state = {
